@@ -1,0 +1,56 @@
+{
+  "capturedAt": "2026-12-22T07:06:00.200Z",
+  "base": "http://127.0.0.1:4173",
+  "dashboard": {
+    "stats": [
+      "5",
+      "3",
+      "2",
+      "2"
+    ],
+    "projectNames": [
+      "Web 编程",
+      "英语四级"
+    ]
+  },
+  "projectCreated": {
+    "id": 4,
+    "name": "考研英语",
+    "archived": false
+  },
+  "tasks": {
+    "projectTaskCount": 2,
+    "completedCount": 1
+  },
+  "stats": {
+    "cards": [
+      "7全部任务",
+      "4未完成",
+      "3已完成",
+      "3进行中项目"
+    ],
+    "projectTexts": [
+      "考研英语1/2 · 50%",
+      "Web 编程1/2 · 50%",
+      "英语四级1/2 · 50%",
+      "实习准备已归档0/1 · 0%"
+    ]
+  },
+  "archiveRestore": {
+    "archived": true,
+    "restored": false
+  },
+  "searchAndBlank": {
+    "beforeBlank": 7,
+    "afterBlank": 7,
+    "filtered": true
+  },
+  "deleteTask": {
+    "afterBlank": 7,
+    "afterDelete": 6
+  },
+  "projectError": "项目加载失败：请求失败（HTTP 500）：{\"ok\":false,\"error\":\"Mock: /api/projects 故障（HTTP 500）\"}\n重试",
+  "todoError": "任务加载失败：请求失败（HTTP 500）：{\"ok\":false,\"error\":\"Mock: /api/todos 故障（HTTP 500）\"}\n重试",
+  "statsError": "统计加载失败：请求失败（HTTP 500）：{\"ok\":false,\"error\":\"Mock: /api/stats 故障（HTTP 500）\"}\n重试统计",
+  "timeout": "项目加载失败：请求超时，请重试\n重试"
+}
