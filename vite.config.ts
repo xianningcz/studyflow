@@ -8,7 +8,14 @@ export default defineConfig({
     strictPort: true,
     host: '127.0.0.1',
     watch: {
-      ignored: ['**/tools/**', '**/logs/**', '**/.edge-profile/**'],
+      ignored: [
+        '**/tools/**',
+        '**/logs/**',
+        '**/.edge-profile/**',
+        '**/.*.tmpdir/**',
+        '**/*.tmpdir/**',
+        '**/*.tmp',
+      ],
     },
     proxy: {
       '/api': {

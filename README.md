@@ -92,9 +92,12 @@ npm run build
 
 - 单元测试：`npm run test`，`src/lib/tasks.test.ts`（筛选、完成率、日期/优先级标签）和 `src/api/api.test.ts`（运行时校验、HTTP/业务/解析/网络/Abort 错误、查询参数、POST body、DELETE 204）。
 - 端到端：`tools/final-verify.mjs` 通过 CDP 驱动真实浏览器，验证创建项目、添加/完成/删除任务、筛选、归档/恢复、统计、空输入、HTTP 500、统计失败不拖垮项目区、请求超时和 404。
-- 结果：`verify-final.json`、`verify-final-run.txt`。
-- 截图：`screenshots/01-dashboard.png` 至 `11-timeout.png`。
-- 规范与构建：`logs/lint.txt`、`logs/typecheck.txt`、`logs/test.txt`、`logs/build.txt`、`logs/format.txt`。
+- 当前结果：2 个测试文件，19/19 passed；`npm run lint`、`npm run typecheck`、`npm run format:check`、`npm run build` 均通过；E2E 生成 11 张截图并写入 `verify-final.json`。
+- Lighthouse 本机实验室：Performance 100、Accessibility 94、Best Practices 96、SEO 90；LCP 0.8s、CLS 0.057、TBT 20ms（`logs/lighthouse.report.json`）。
+- 响应式：390px 视口下首页和任务页无横向溢出（`screenshots/12-mobile-dashboard.png`、`13-mobile-tasks.png`）。
+- 截图：`screenshots/01-dashboard.png` 至 `13-mobile-tasks.png`；`screenshots/crops/` 是答辩 PPT 使用的裁剪图。
+- 规范与构建：`logs/lint.txt`、`logs/typecheck.txt`、`logs/test.txt`、`logs/build.txt`、`logs/format.txt`、`logs/verify-final.txt`。
+- 演示视频：`tools/demo-record.mjs` 通过 CDP 录制真实浏览器操作，再由 ffmpeg 生成提交目录的 `StudyFlow-系统演示.mp4`（约 26 秒，1280×720）。
 
 ## 部署配置
 
@@ -102,6 +105,8 @@ npm run build
 - 生产：`npm run build` 后运行 `server.mjs`，同源提供 `dist` 与 `/api`；无扩展名路径回退 `index.html`，带扩展名的缺失资源返回 404。
 - `VITE_API_URL` 在构建时注入，默认 `/api`；前后端分域时需设置为完整 API 地址或配置反向代理，并重新构建。`VITE_` 变量会进入客户端产物，不能放密钥。
 - 当前环境没有可用的持久托管账号；未伪造在线地址。正式提交前需要在 Vercel、Netlify、Render 或有服务器/反向代理的环境部署，并把真实 URL 填入项目文档。
+- 本地 Git 仓库为 `main` 分支，提交记录：`e204ffd`（蔡哲铖：任务与请求层）、`51e538e`（梁智成：项目/归档/路由/测试）、`4f0bdea`（联合：验证、文档与布局稳定性）；本机没有远程仓库。
+- 项目文档、个人报告、答辩 PPT 和演示视频位于提交目录 `D:\2026\web\huge work`。
 
 ## 目录结构
 
@@ -118,5 +123,5 @@ src/
 mock-api.mjs    本地 Mock API 数据与路由
 mock-server.mjs 开发用 Mock API 进程
 server.mjs      生产静态文件 + API + SPA 回退
-tools/          自动化端到端验证脚本
+tools/          自动化验证脚本（final-verify.mjs、demo-record.mjs）
 ```
