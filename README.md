@@ -15,14 +15,14 @@ Web 编程期末大作业（题目Ⅰ：完整型 Web 应用）。
 
 ## 页面与路由
 
-| 路由 | 页面 | 主要功能 |
-| --- | --- | --- |
-| `/` | 首页 Dashboard | 总体统计、进行中项目进度、快速入口 |
-| `/todos` | 任务 | 添加任务、项目/状态/优先级/关键字筛选、完成/删除任务 |
-| `/projects` | 项目 | 创建、编辑、归档、删除项目，查看每个项目的进度 |
-| `/archive` | 归档 | 查看已归档项目，恢复或删除 |
-| `/stats` | 统计 | 总体统计与各项目任务数、完成数、完成率 |
-| `*` | 404 | 未匹配路径兜底 |
+| 路由        | 页面           | 主要功能                                             |
+| ----------- | -------------- | ---------------------------------------------------- |
+| `/`         | 首页 Dashboard | 总体统计、进行中项目进度、快速入口                   |
+| `/todos`    | 任务           | 添加任务、项目/状态/优先级/关键字筛选、完成/删除任务 |
+| `/projects` | 项目           | 创建、编辑、归档、删除项目，查看每个项目的进度       |
+| `/archive`  | 归档           | 查看已归档项目，恢复或删除                           |
+| `/stats`    | 统计           | 总体统计与各项目任务数、完成数、完成率               |
+| `*`         | 404            | 未匹配路径兜底                                       |
 
 ## 技术栈
 
@@ -64,17 +64,17 @@ npm run build
 
 ## API 清单
 
-| 方法 | 路径 | 说明 |
-| --- | --- | --- |
-| GET | `/api/projects?status=active\|archived\|all` | 项目列表，含任务数与完成数 |
-| POST | `/api/projects` | 创建项目，body `{ name, description }` |
-| PUT | `/api/projects/:id` | 更新项目，body `{ name, description, archived }` |
-| DELETE | `/api/projects/:id` | 删除项目（同时删除其任务） |
-| GET | `/api/todos?filter=all\|active\|completed&projectId=&includeArchived=` | 任务列表，默认排除归档项目任务 |
-| POST | `/api/todos` | 创建任务，body `{ text, projectId, priority, dueDate }` |
-| PUT | `/api/todos/:id` | 更新任务，body `{ text, projectId, priority, dueDate, completed }` |
-| DELETE | `/api/todos/:id` | 删除任务，204 不解析 JSON |
-| GET | `/api/stats` | 总体与项目统计 |
+| 方法   | 路径                                                                   | 说明                                                               |
+| ------ | ---------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| GET    | `/api/projects?status=active\|archived\|all`                           | 项目列表，含任务数与完成数                                         |
+| POST   | `/api/projects`                                                        | 创建项目，body `{ name, description }`                             |
+| PUT    | `/api/projects/:id`                                                    | 更新项目，body `{ name, description, archived }`                   |
+| DELETE | `/api/projects/:id`                                                    | 删除项目（同时删除其任务）                                         |
+| GET    | `/api/todos?filter=all\|active\|completed&projectId=&includeArchived=` | 任务列表，默认排除归档项目任务                                     |
+| POST   | `/api/todos`                                                           | 创建任务，body `{ text, projectId, priority, dueDate }`            |
+| PUT    | `/api/todos/:id`                                                       | 更新任务，body `{ text, projectId, priority, dueDate, completed }` |
+| DELETE | `/api/todos/:id`                                                       | 删除任务，204 不解析 JSON                                          |
+| GET    | `/api/stats`                                                           | 总体与项目统计                                                     |
 
 `priority` 为 `low | medium | high`；`dueDate` 为 `YYYY-MM-DD` 或 `null`。错误响应为 `{ ok: false, error: string }`。
 

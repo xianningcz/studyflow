@@ -193,6 +193,10 @@ h1 {
   gap: 14px;
 }
 
+.dashboard-grid .panel {
+  min-height: 190px;
+}
+
 .project-progress-list {
   display: flex;
   flex-direction: column;
@@ -595,6 +599,7 @@ select:disabled {
 }
 
 .stats-panel {
+  min-height: 76px;
   margin-bottom: 14px;
 }
 
