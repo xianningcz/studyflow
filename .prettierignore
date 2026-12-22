@@ -1,0 +1,13 @@
+node_modules
+dist
+coverage
+logs
+screenshots
+evidence
+package-lock.json
+.env
+.env.*
+*.docx
+*.pptx
+*.pdf
+*.mp4
