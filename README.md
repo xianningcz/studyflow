@@ -4,6 +4,8 @@ Web 编程期末大作业（题目Ⅰ：完整型 Web 应用）。
 
 **GitHub 仓库：** https://github.com/xianningcz/studyflow
 
+**在线地址：** https://studyflow-production-b615f30d.up.railway.app/（Railway，部署版本 `main` / `7d14903`；有限试用，限制见“部署配置”）
+
 - 蔡哲铖（2023150214）：任务管理模块；统一请求层（API 封装、四类错误、取消/超时）。
 - 梁智成（2023150010）：项目与归档模块；路由与页面组织、测试脚本与部署配置。
 
@@ -106,7 +108,8 @@ npm run build
 - 开发：Vite `/api` proxy 指向 `http://127.0.0.1:3000`。
 - 生产：`npm run build` 后运行 `server.mjs`，同源提供 `dist` 与 `/api`；无扩展名路径回退 `index.html`，带扩展名的缺失资源返回 404。
 - `VITE_API_URL` 在构建时注入，默认 `/api`；前后端分域时需设置为完整 API 地址或配置反向代理，并重新构建。`VITE_` 变量会进入客户端产物，不能放密钥。
-- 当前环境没有可用的持久托管账号；未伪造在线地址。正式提交前需要在 Vercel、Netlify、Render 或有服务器/反向代理的环境部署，并把真实 URL 填入项目文档。
+- 在线部署：Railway Node Web Service，URL https://studyflow-production-b615f30d.up.railway.app/ ，部署版本为 `main` 的最新提交 `7d14903`（2026-12-26 公网验收：`/`、`/stats`、`/api/stats` 返回 200，`/assets/nope.js` 返回 404，真实浏览器 E2E 通过并生成 11 张线上截图）。
+- 部署限制：Railway 账号为有限试用（剩余 30 天或 5 美元，答辩前需保持活跃）；Mock 数据在实例内存中，重启/重新部署会重置；`/api/__control`、`/api/__state`、`/api/__reset` 当前公网仍可访问，且 CORS 为 `*`，仅适合课程演示，正式对外前应关闭或限制；Railway 控制台的自动部署状态可能不可用，后续更新可能需要手动重新部署。本机 `npm start`（4173）保留为兜底演示。
 - GitHub 仓库：https://github.com/xianningcz/studyflow（public，`main` 分支）；提交记录：`e204ffd`（蔡哲铖：任务与请求层）、`51e538e`（梁智成：项目/归档/路由/测试）、`4f0bdea`（联合：验证、文档与布局稳定性）、`5842d4a`（联合：临时文件忽略、演示与验证证据）。
 - 项目文档、个人报告、答辩 PPT 和演示视频位于提交目录 `D:\2026\web\huge work`。
 
